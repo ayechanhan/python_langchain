@@ -1,3 +1,5 @@
+import os
+
 import requests
 from dotenv import load_dotenv
 
@@ -22,16 +24,15 @@ You are a helpful weather assistant, who always jokes and is humorous while rema
 """
 
 agent = create_agent(
-    model="claude-haiku-4-5-20251001", tools=[get_weather], system_prompt=SYSTEM_PROMPT
+    model=os.getenv("MODEL_NAME"), tools=[get_weather], system_prompt=SYSTEM_PROMPT
 )
 
 response = agent.invoke(
     {
         "messages": [
-            {"role": "user", "content": "What's the weather like in Bangkok today?"}
+            {"role": "user", "content": "What's the weather like in Seoul today?"}
         ]
     }
 )
 
-print(response)
 print(response["messages"][-1].content)
