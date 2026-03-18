@@ -1,2 +1,5 @@
 langchain[anthropic]
 python-dotenv
+langchain-community
+faiss-cpu
+langchain_huggingface
